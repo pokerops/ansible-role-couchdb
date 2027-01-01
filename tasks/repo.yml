@@ -1,9 +1,28 @@
 ---
-- name: Add couchdb apt-key
-  ansible.builtin.apt_key:
+- name: Create apt keyring directory
+  ansible.builtin.file:
+    path: "{{ couchdb_apt_keyring | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install couchdb apt key
+  ansible.builtin.get_url:
     url: https://couchdb.apache.org/repo/keys.asc
-    state: present
+    dest: "{{ couchdb_apt_keyring }}"
+    owner: root
+    group: root
+    mode: "0644"
+
+# apt refuses to read a repository listed both with and without signed-by
+- name: Remove couchdb apt-repo without signed-by
+  ansible.builtin.apt_repository:
+    repo: "deb {{ couchdb_apt_repo }} {{ ansible_facts.distribution_release }} main"
+    state: absent
+    update_cache: false
 
 - name: Add couchdb apt-repo
   ansible.builtin.apt_repository:
-    repo: "deb https://apache.jfrog.io/artifactory/couchdb-deb {{ ansible_distribution_release }} main"
+    repo: "deb [signed-by={{ couchdb_apt_keyring }}] {{ couchdb_apt_repo }} {{ ansible_facts.distribution_release }} main"
+    filename: couchdb

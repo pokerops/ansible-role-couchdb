@@ -42,3 +42,5 @@ couchdb_packages:
 couchdb_backup_template: "templates/scripts/couchdb-backup.sh.j2"
 couchdb_restore_template: "templates/scripts/couchdb-restore.sh.j2"
 couchdb_vm_args_template: "templates/etc/vm.args.j2"
+couchdb_apt_repo: https://apache.jfrog.io/artifactory/couchdb-deb
+couchdb_apt_keyring: /etc/apt/keyrings/couchdb.asc
