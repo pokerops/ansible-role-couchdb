@@ -1,5 +1,5 @@
 ---
-- name: converge
+- name: Converge
 
   hosts: all
 
@@ -7,19 +7,25 @@
 
   tasks:
 
-    - block:
+    - name: Apply couchdb role and report failures
+      block:
 
-        - name: apply couchdb role
+        - name: Apply couchdb role
           ansible.builtin.include_role:
             name: pokerops.couchdb
 
       rescue:
 
-        - name: tail couchdb log
-          ansible.builtin.command: tail -100 /var/log/couchdb/couchdb.log
+        - name: Read couchdb service log
+          ansible.builtin.command: journalctl --no-pager --unit couchdb --lines 100
           register: debug_log
+          changed_when: false
+          failed_when: false
 
-        - name: debug couchdb log
-          debug:
-            msg: |
-              "{{ debug_log.stdout }}"
+        - name: Show couchdb service log
+          ansible.builtin.debug:
+            msg: "{{ debug_log.stdout_lines }}"
+
+        - name: Fail on role errors
+          ansible.builtin.fail:
+            msg: "{{ ansible_failed_result.msg | default('couchdb role failed') }}"

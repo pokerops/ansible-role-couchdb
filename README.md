@@ -21,13 +21,18 @@ By default this role does not depend on any external roles. If any such dependen
 
 ## Testing
 
-Please make sure your environment has [docker](https://www.docker.com) installed in order to run role validation tests. Additional python dependencies are listed in the [requirements file](https://github.com/nephelaiio/ansible-role-requirements/blob/master/requirements.txt)
+Tests run in [docker](https://www.docker.com) containers through the [pokerops/ansible-utils](https://github.com/pokerops/ansible-utils) devbox plugin, which provides every other tool. With docker and [devbox](https://www.jetify.com/devbox) installed:
 
-Role is tested against the following distributions (docker images):
+```bash
+devbox run -- just lint
+devbox run -- just requirements test
+MOLECULE_SCENARIO=restore MOLECULE_DOCKER_IMAGE=debian13 devbox run -- just test
+```
 
-  * Ubuntu Focal
+The scenarios are `default`, `restore` and `users`. Each is tested against the following distributions:
 
-You can test the role directly from sources using command ` molecule test --all`
+  * Ubuntu 22.04, 24.04 and 26.04
+  * Debian 12 and 13
 
 ## License
 

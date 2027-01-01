@@ -4,12 +4,15 @@ galaxy_info:
   author: pokerops
   description: An Ansible role to install and configure couchdb
   license: MIT
-  min_ansible_version: 2.9.11
+  min_ansible_version: "2.15"
   platforms:
     - name: Ubuntu
       versions:
-        - focal
         - jammy
+        - noble
+    - name: Debian
+      versions:
+        - bookworm
   galaxy_tags: ['couchdb']
 
 dependencies: []

@@ -43,7 +43,7 @@
     dest: "{{ couchdb_backup_bin }}"
     group: root
     owner: root
-    mode: 0750
+    mode: "0750"
   vars:
     backup_path: "{{ couchdb_backup_target }}"
     data_dir: "{{ couchdb_data_dir }}"
@@ -55,7 +55,7 @@
     dest: "{{ couchdb_restore_bin }}"
     group: root
     owner: root
-    mode: 0750
+    mode: "0750"
   vars:
     backup_path: "{{ couchdb_backup_target }}"
     data_dir: "{{ couchdb_data_dir }}"
@@ -75,7 +75,7 @@
     dest: "/opt/couchdb/etc/vm.args"
     owner: couchdb
     group: couchdb
-    mode: 0640
+    mode: "0640"
   notify: Restart couchdb
 
 - name: Configure couchdb ini files
@@ -84,7 +84,7 @@
     content: "{{ _content }}"
     owner: couchdb
     group: couchdb
-    mode: 0640
+    mode: "0640"
   vars:
     _filename: "{{ item | regex_replace('.j2$', '') | basename }}"
     _content: "{{ lookup('template', item) }}"

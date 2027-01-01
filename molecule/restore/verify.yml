@@ -32,6 +32,7 @@
 
     - name: Create backup
       ansible.builtin.command: /usr/local/bin/couchdb-backup
+      changed_when: true
 
     - name: Delete test database
       ansible.builtin.uri:
@@ -53,8 +54,9 @@
 
     - name: Restore from backup
       ansible.builtin.command: /usr/local/bin/couchdb-restore
+      changed_when: true
 
-    - name: Verify test database exists
+    - name: Verify test database was restored
       ansible.builtin.uri:
         url: "http://localhost:5984/test_db"
         method: PUT

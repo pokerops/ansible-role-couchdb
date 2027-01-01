@@ -1,5 +1,5 @@
 ---
-- name: verify
+- name: Verify
 
   hosts: all
 
@@ -7,17 +7,17 @@
 
   tasks:
 
-    - name: verify authentication on main endpoint
+    - name: Verify authentication on main endpoint
       ansible.builtin.uri:
         url: "http://localhost:5984"
         status_code: 401
 
-    - name: verify open status endpoint
+    - name: Verify open status endpoint
       ansible.builtin.uri:
         url: "http://localhost:5984/_up"
         status_code: 200
 
-    - name: create test databases
+    - name: Create test databases
       ansible.builtin.uri:
         url: "http://localhost:5984/{{ item.key }}_db"
         method: PUT
@@ -29,7 +29,7 @@
         label: "{{ item.key }}"
       loop: "{{ couchdb_admins | dict2items }}"
 
-    - name: verify test databases exist
+    - name: Verify test databases exist
       ansible.builtin.uri:
         url: "http://localhost:5984/{{ item.key }}_db"
         method: PUT
@@ -41,7 +41,7 @@
         label: "{{ item.key }}"
       loop: "{{ couchdb_admins | dict2items }}"
 
-    - name: delete test databases
+    - name: Delete test databases
       ansible.builtin.uri:
         url: "http://localhost:5984/{{ item.key }}_db"
         method: DELETE
