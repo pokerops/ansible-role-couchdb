@@ -12,6 +12,17 @@
         url: "http://localhost:5984"
         status_code: 200
 
+    - name: Read root crontab
+      ansible.builtin.command: crontab -l
+      register: couchdb_crontab
+      changed_when: false
+
+    - name: Verify daily schedule runs the backup script
+      ansible.builtin.assert:
+        that:
+          - "'@daily /usr/local/bin/couchdb-backup' in couchdb_crontab.stdout_lines"
+          - "'couchdb-restore' not in couchdb_crontab.stdout"
+
     - name: Create test database
       ansible.builtin.uri:
         url: "http://localhost:5984/test_db"

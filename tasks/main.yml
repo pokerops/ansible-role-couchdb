@@ -66,7 +66,7 @@
   ansible.builtin.cron:
     name: "couchdb daily backup"
     special_time: daily
-    job: "{{ couchdb_restore_bin }}"
+    job: "{{ couchdb_backup_bin }}"
   when: couchdb_backup_daily
 
 - name: Configure couchdb vm.args file
