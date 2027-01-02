@@ -16,3 +16,8 @@
       ansible.builtin.apt:
         name: gpg-agent
       when: (ansible_os_family | lower) == 'debian'
+
+    - name: Install cron
+      ansible.builtin.apt:
+        name: cron
+      when: (ansible_os_family | lower) == 'debian'
